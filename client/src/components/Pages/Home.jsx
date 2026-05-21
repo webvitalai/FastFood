@@ -1,13 +1,6 @@
 import React, { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import {
-  Container,
-  Row,
-  Col,
-  Button,
-  Card,
-  Offcanvas,
-} from "react-bootstrap";
+import { Container, Row, Col, Button, Card, Offcanvas } from "react-bootstrap";
 import {
   FaBars,
   FaShoppingCart,
@@ -26,6 +19,8 @@ const Home = () => {
   const [show, setShow] = useState(false);
   const [showCart, setShowCart] = useState(false);
   const [cart, setCart] = useState([]);
+
+  const LOGO = "/Images/Logo.png";
 
   const menuItems = [
     {
@@ -64,7 +59,6 @@ const Home = () => {
   const addToCart = (item) => {
     setCart((prev) => {
       const exists = prev.find((cartItem) => cartItem.id === item.id);
-
       if (exists) {
         return prev.map((cartItem) =>
           cartItem.id === item.id
@@ -72,10 +66,8 @@ const Home = () => {
             : cartItem
         );
       }
-
       return [...prev, { ...item, qty: 1 }];
     });
-
     setShowCart(true);
   };
 
@@ -133,20 +125,51 @@ const Home = () => {
           left: 0;
           width: 100%;
           z-index: 999;
-          padding: 15px 0;
-          background: rgba(15, 15, 15, 0.85);
+          padding: 10px 0;
+          background: rgba(15, 15, 15, 0.88);
           backdrop-filter: blur(14px);
           border-bottom: 1px solid rgba(255,255,255,0.08);
         }
 
         .logo {
-          font-size: 32px;
-          font-weight: 900;
+          display: flex;
+          align-items: center;
+          gap: 12px;
           color: #fff;
           text-decoration: none;
         }
 
-        .logo span {
+        .logo-img {
+          width: 72px;
+          height: 72px;
+          object-fit: contain;
+          filter: drop-shadow(0 0 10px rgba(255,183,3,0.35));
+        }
+
+        .logo-text {
+          display: flex;
+          flex-direction: column;
+          line-height: 1;
+        }
+
+        .logo-main {
+          font-size: 30px;
+          font-weight: 900;
+          color: #fff;
+          text-transform: uppercase;
+          letter-spacing: -1px;
+        }
+
+        .logo-sub {
+          margin-top: 6px;
+          color: #fff;
+          font-size: 12px;
+          font-weight: 800;
+          letter-spacing: 3px;
+          text-transform: uppercase;
+        }
+
+        .logo-main span {
           color: #ffb703;
         }
 
@@ -231,7 +254,7 @@ const Home = () => {
 
         .hero {
           min-height: 100vh;
-          padding: 140px 0 80px;
+          padding: 150px 0 80px;
           background:
             radial-gradient(circle at top left, rgba(255,183,3,0.2), transparent 35%),
             linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.78)),
@@ -250,7 +273,6 @@ const Home = () => {
           color: #ffb703;
           font-weight: 700;
           margin-bottom: 20px;
-          animation: fadeUp 0.8s ease forwards;
         }
 
         .hero-title {
@@ -258,7 +280,6 @@ const Home = () => {
           font-weight: 900;
           line-height: 1.05;
           margin-bottom: 24px;
-          animation: fadeUp 1s ease forwards;
         }
 
         .hero-title span {
@@ -271,14 +292,12 @@ const Home = () => {
           line-height: 1.8;
           max-width: 620px;
           margin-bottom: 34px;
-          animation: fadeUp 1.2s ease forwards;
         }
 
         .hero-buttons {
           display: flex;
           gap: 16px;
           flex-wrap: wrap;
-          animation: fadeUp 1.4s ease forwards;
         }
 
         .outline-btn {
@@ -310,7 +329,6 @@ const Home = () => {
           padding: 18px 22px;
           border-radius: 22px;
           border: 1px solid rgba(255,255,255,0.15);
-          animation: pulseBox 2.5s infinite;
         }
 
         .section-padding {
@@ -346,13 +364,11 @@ const Home = () => {
           border: 1px solid rgba(255,255,255,0.08);
           height: 100%;
           transition: 0.4s;
-          animation: fadeUp 1s ease forwards;
         }
 
         .feature-card:hover {
           transform: translateY(-12px);
           border-color: rgba(255,183,3,0.4);
-          box-shadow: 0 25px 60px rgba(0,0,0,0.35);
         }
 
         .feature-icon {
@@ -450,13 +466,39 @@ const Home = () => {
           border-top: 1px solid rgba(255,255,255,0.08);
         }
 
+        .footer-brand {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          margin-bottom: 18px;
+        }
+
+        .footer-logo-img {
+          width: 82px;
+          height: 82px;
+          object-fit: contain;
+          filter: drop-shadow(0 0 10px rgba(255,183,3,0.35));
+        }
+
         .footer-logo {
-          font-size: 38px;
+          font-size: 34px;
           font-weight: 900;
+          color: #fff;
+          line-height: 1;
+          text-transform: uppercase;
         }
 
         .footer-logo span {
           color: #ffb703;
+        }
+
+        .footer-tag {
+          margin-top: 6px;
+          color: #fff;
+          font-size: 12px;
+          font-weight: 800;
+          letter-spacing: 3px;
+          text-transform: uppercase;
         }
 
         .footer-text,
@@ -517,6 +559,29 @@ const Home = () => {
         .offcanvas {
           background: #111 !important;
           color: #fff !important;
+        }
+
+        .offcanvas-title {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .offcanvas-logo {
+          width: 66px;
+          height: 66px;
+          object-fit: contain;
+        }
+
+        .offcanvas-brand {
+          color: #fff;
+          font-size: 26px;
+          font-weight: 900;
+          text-transform: uppercase;
+        }
+
+        .offcanvas-brand span {
+          color: #ffb703;
         }
 
         .btn-close {
@@ -652,33 +717,9 @@ const Home = () => {
           margin-bottom: 18px;
         }
 
-        @keyframes fadeUp {
-          from {
-            opacity: 0;
-            transform: translateY(35px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
         @keyframes floatFood {
-          0%, 100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(-20px);
-          }
-        }
-
-        @keyframes pulseBox {
-          0%, 100% {
-            transform: scale(1);
-          }
-          50% {
-            transform: scale(1.05);
-          }
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-20px); }
         }
 
         @media (max-width: 991px) {
@@ -693,7 +734,7 @@ const Home = () => {
 
           .hero {
             text-align: center;
-            padding-top: 125px;
+            padding-top: 135px;
           }
 
           .hero-title {
@@ -721,16 +762,26 @@ const Home = () => {
 
         @media (max-width: 576px) {
           .main-header {
-            padding: 12px 0;
+            padding: 8px 0;
           }
 
-          .logo {
-            font-size: 27px;
+          .logo-img {
+            width: 58px;
+            height: 58px;
+          }
+
+          .logo-main {
+            font-size: 22px;
+          }
+
+          .logo-sub {
+            font-size: 10px;
+            letter-spacing: 2px;
           }
 
           .hero {
             min-height: auto;
-            padding: 115px 0 60px;
+            padding: 120px 0 60px;
           }
 
           .hero-title {
@@ -770,8 +821,17 @@ const Home = () => {
             padding-top: 60px;
           }
 
+          .footer-brand {
+            align-items: flex-start;
+          }
+
+          .footer-logo-img {
+            width: 68px;
+            height: 68px;
+          }
+
           .footer-logo {
-            font-size: 32px;
+            font-size: 28px;
           }
 
           .floating-cart {
@@ -793,7 +853,13 @@ const Home = () => {
           <Container>
             <div className="d-flex justify-content-between align-items-center">
               <a href="#home" className="logo">
-                Fast<span> Food</span>
+                <img src={LOGO} alt="Fast Food Logo" className="logo-img" />
+                <div className="logo-text">
+                  <div className="logo-main">
+                    Fast <span>Bite</span>
+                  </div>
+                  <div className="logo-sub">Hot & Fresh</div>
+                </div>
               </a>
 
               <nav className="nav-links">
@@ -812,7 +878,9 @@ const Home = () => {
 
                 <Button
                   className="order-btn"
-                  onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })}
+                  onClick={() =>
+                    document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })
+                  }
                 >
                   Order Now
                 </Button>
@@ -828,7 +896,10 @@ const Home = () => {
         <Offcanvas show={show} onHide={() => setShow(false)} placement="end">
           <Offcanvas.Header closeButton>
             <Offcanvas.Title>
-              Fast<span style={{ color: "#ffb703" }}>Food</span>
+              <img src={LOGO} alt="Fast Food Logo" className="offcanvas-logo" />
+              <div className="offcanvas-brand">
+                Fast <span>Food</span>
+              </div>
             </Offcanvas.Title>
           </Offcanvas.Header>
 
@@ -869,14 +940,18 @@ const Home = () => {
                 <div className="hero-buttons">
                   <Button
                     className="order-btn"
-                    onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })}
+                    onClick={() =>
+                      document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })
+                    }
                   >
                     Order Food Now
                   </Button>
 
                   <Button
                     className="outline-btn"
-                    onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })}
+                    onClick={() =>
+                      document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })
+                    }
                   >
                     View Full Menu
                   </Button>
@@ -966,10 +1041,7 @@ const Home = () => {
                       <div className="d-flex justify-content-between align-items-center mt-3">
                         <span className="price">${item.price.toFixed(2)}</span>
 
-                        <Button
-                          className="order-btn"
-                          onClick={() => addToCart(item)}
-                        >
+                        <Button className="order-btn" onClick={() => addToCart(item)}>
                           <FaPlus style={{ marginRight: "6px" }} />
                           Add
                         </Button>
@@ -993,10 +1065,7 @@ const Home = () => {
                     special combo deal. Perfect for friends and family.
                   </p>
 
-                  <Button
-                    className="order-btn mt-3"
-                    onClick={() => addToCart(familyDeal)}
-                  >
+                  <Button className="order-btn mt-3" onClick={() => addToCart(familyDeal)}>
                     <FaPlus style={{ marginRight: "6px" }} />
                     Grab Deal Now
                   </Button>
@@ -1072,9 +1141,16 @@ const Home = () => {
           <Container>
             <Row className="gy-5">
               <Col lg={4} md={6}>
-                <h2 className="footer-logo">
-                  Fast<span>Bite</span>
-                </h2>
+                <div className="footer-brand">
+                  <img src={LOGO} alt="Fast Food Logo" className="footer-logo-img" />
+                  <div>
+                    <h2 className="footer-logo">
+                      Fast<span> Bite</span>
+                    </h2>
+                    <div className="footer-tag">Hot & Fresh</div>
+                  </div>
+                </div>
+
                 <p className="footer-text">
                   Premium fast food restaurant serving fresh burgers, pizzas,
                   fries and delicious meals with fast delivery.
@@ -1111,7 +1187,7 @@ const Home = () => {
               <Col lg={3} md={6}>
                 <h4 className="footer-title">Contact</h4>
                 <div className="footer-contact">
-                  <p>📍 129 Lemon st,London E1 8EY, United Kingdom</p>
+                  <p>📍 129 Lemon st, London E1 8EY, United Kingdom</p>
                   <p>📞 +44 207 680 0696</p>
                   <p>📧 info@fastfood.com</p>
                   <p>🕒 10AM - 12AM</p>
@@ -1130,15 +1206,9 @@ const Home = () => {
           <span>{cartCount}</span>
         </button>
 
-        <Offcanvas
-          show={showCart}
-          onHide={() => setShowCart(false)}
-          placement="end"
-        >
+        <Offcanvas show={showCart} onHide={() => setShowCart(false)} placement="end">
           <Offcanvas.Header closeButton>
-            <Offcanvas.Title className="cart-title">
-              Your Cart
-            </Offcanvas.Title>
+            <Offcanvas.Title className="cart-title">Your Cart</Offcanvas.Title>
           </Offcanvas.Header>
 
           <Offcanvas.Body>
@@ -1161,26 +1231,17 @@ const Home = () => {
                       </div>
 
                       <div className="qty-row">
-                        <button
-                          className="qty-btn"
-                          onClick={() => decreaseQty(item.id)}
-                        >
+                        <button className="qty-btn" onClick={() => decreaseQty(item.id)}>
                           <FaMinus />
                         </button>
 
                         <strong>{item.qty}</strong>
 
-                        <button
-                          className="qty-btn"
-                          onClick={() => increaseQty(item.id)}
-                        >
+                        <button className="qty-btn" onClick={() => increaseQty(item.id)}>
                           <FaPlus />
                         </button>
 
-                        <button
-                          className="remove-btn"
-                          onClick={() => removeItem(item.id)}
-                        >
+                        <button className="remove-btn" onClick={() => removeItem(item.id)}>
                           <FaTrash />
                         </button>
                       </div>
